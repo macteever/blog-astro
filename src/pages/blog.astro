@@ -1,22 +1,15 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogPost from '../components/BlogPost.astro';
 
+const allPosts = Object.values(import.meta.glob('./posts/*.md', { eager: true }));
+const pageTitle = "Mon super Blog";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro - Blog</title>
-	</head>
-	<body>
-        <a href="/">Accueil</a>
-        <a href="/about/">À propos</a>
-        <a href="/blog/">Blog</a>
+<BaseLayout pageTitle={pageTitle}>
+	<p>Voici où je vais publier mon parcours d'apprentissage d'Astro.</p>
+	<ul>
+		{allPosts.map((post: any) => <BlogPost url={post.url}  title={post.frontmatter.title} />)}
 
-        <h1>Mon site Astro</h1>
-        <h1>Mon blog d'apprentissage d'Astro</h1>
-        <p>Voici où je vais publier mon parcours d'apprentissage d'Astro.</p>
-    </body>
-</html>
+	</ul>
+</BaseLayout>
